@@ -99,7 +99,7 @@ npx @deepseek-ai/dsh web
 
 - 全量加载采用 DSH 的 `loadOlder` 分页（每页 50 条消息，接口无参数可调）；页数上限 400（约 2 万条消息），超长会话超出部分不索引
 - 千条级超长会话完整索引约需数秒，期间轨道刻度持续增长
-- 轨道仅索引用户消息（`kind === 'user'`），不包含助手回复、工具调用、steering/注入上下文
+- 轨道索引用户消息（`kind === 'user'` 普通提问 与 `kind === 'steering'` 运行中插话），不包含助手回复、工具调用、命令与注入上下文（`kind === 'context'`）
 - 轨道配色跟随 DSH 运行时主题（`--dsw-*` 设计令牌），不支持独立于 DSH 的配色偏好
 - 轨道刻度为虚拟窗口渲染，键盘 Tab 可达（focus 等价悬停）；DOM 锚点（`data-chat-anchor-key` / `data-conversation-scroll`）为 DSH 内部契约，随 DSH 版本可能变化
 
@@ -119,7 +119,7 @@ npx @deepseek-ai/dsh web
 ## 实现要点
 
 - 挂载：`shell.overlay` 声明会话级子 seat `message-rail.rail`（`SessionProvider` 桥接，每会话一个实例）
-- 数据：`useSession` 快照 `chat.order` + `chat.nodes`，过滤 `node.kind === 'user'`；分页经 `hasMore` / `loadingOlder` / `session.loadOlder()`
+- 数据：`useSession` 快照 `chat.order` + `chat.nodes`，过滤 `node.kind === 'user' / 'steering'`；分页经 `hasMore` / `loadingOlder` / `session.loadOlder()`
 - 跳转：`[data-conversation-scroll]` + `[data-chat-anchor-key]` DOM 锚点 → `scrollIntoView` + 描边闪烁
 - 虚拟窗口：`floor(scrollTop / 11) - 12` 到 `ceil((scrollTop + 高度) / 11) + 12`，绝对定位刻度
 
