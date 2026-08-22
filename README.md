@@ -1,4 +1,4 @@
-# dsh-message-rail
+# dsh-message-nav
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -7,9 +7,6 @@ Codex 风格的左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的�
 > Left-side message navigation rail for the DeepSeek Harness Web UI: jump to past user messages in long sessions, Codex-style.
 
 > 交互灵感来自 Codex 的消息导航栏。本项目与 OpenAI 无关联。
-
-> [!IMPORTANT]
-> 项目尚未发布，当前仓库仅供源码预览，暂不提供可用的安装方式，也不能通过 DSH 直接安装。
 
 ## 效果预览
 
