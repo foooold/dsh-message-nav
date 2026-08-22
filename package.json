@@ -1,6 +1,6 @@
 {
-  "name": "@foooold/dsh-message-nav",
-  "version": "0.1.1",
+  "name": "dsh-message-nav",
+  "version": "0.1.0",
   "description": "Codex 风格左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的长会话中快速定位历史提问",
   "license": "MIT",
   "type": "module",

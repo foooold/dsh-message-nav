@@ -35,13 +35,74 @@ Codex 风格的左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的�
 
 - DeepSeek Harness `0.1.0-rc.6` 或更高版本
 - Node.js 22+
+- pnpm（需已加入 `PATH`；未安装时可运行 `npm install -g pnpm`）
 - 最新版 Chrome、Edge、Safari 或 Firefox
 
-DSH CLI 可通过 `npm install -g @deepseek-ai/dsh` 获取，也可以使用 `npx @deepseek-ai/dsh` 临时调用。该命令仅用于准备 DSH 环境，并不安装本项目。
+## 安装
+
+安装完成后请完整停止并重新启动 DSH Web UI。打开至少包含 4 条可索引用户消息的会话后，左侧会显示导航轨道。
+
+### 从 npm 安装（推荐）
+
+```bash
+# 方式一：已全局安装 DSH CLI
+dsh plugin --profile web add dsh-message-nav
+
+# 方式二：使用 npx，无需全局安装
+npx --yes -p @deepseek-ai/dsh dsh plugin --profile web add dsh-message-nav
+```
+
+
+### 从 Github 安装
+
+```bash
+# 方式一：已全局安装 DSH CLI
+dsh plugin --profile web add github:foooold/dsh-message-nav
+
+# 方式二：使用 npx，无需全局安装
+npx --yes -p @deepseek-ai/dsh dsh plugin --profile web add github:foooold/dsh-message-nav
+```
+
+### 从本地源码安装：
+
+```bash
+git clone https://github.com/foooold/dsh-message-nav.git
+cd dsh-message-nav
+
+# 方式一：已全局安装 DSH CLI
+dsh plugin --profile web add .
+
+# 方式二：使用 npx，无需全局安装
+npx --yes -p @deepseek-ai/dsh dsh plugin --profile web add .
+```
+
+## 更新与卸载
+
+### 从 npm 更新插件：
+
+```bash
+# 已全局安装 DSH
+dsh plugin --profile web update dsh-message-nav
+
+# 使用 npx
+npx --yes -p @deepseek-ai/dsh dsh plugin --profile web update dsh-message-nav
+```
+
+### 卸载插件：
+
+```bash
+# 已全局安装 DSH
+dsh plugin --profile web remove dsh-message-nav
+
+# 使用 npx
+npx --yes -p @deepseek-ai/dsh dsh plugin --profile web remove dsh-message-nav
+```
+
+更新或卸载后，也需要完整停止并重新启动 DSH Web UI。
 
 ## 使用方式
 
-当前版本仅供源码预览，尚无可用安装流程。完成集成后，轨道的主要交互如下：
+安装并启动 DSH Web UI 后，轨道的主要交互如下：
 
 - 悬停或键盘聚焦刻度：展开波纹并显示消息预览。
 - 点击刻度：跳转到对应的用户消息。
@@ -61,6 +122,7 @@ DSH CLI 可通过 `npm install -g @deepseek-ai/dsh` 获取，也可以使用 `np
 当前仓库保留客户端实现和 DSH bundle patch，供阅读与后续开发：
 
 ```
+├── package.json         # 包元数据、DSH 客户端与 bundle 声明
 ├── cordis.patch.yml     # DSH bundle patch
 ├── lib/
 │   ├── index.js         # Host 端入口占位
