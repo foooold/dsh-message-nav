@@ -1,127 +1,84 @@
 # dsh-message-rail
 
-[![npm version](https://img.shields.io/npm/v/dsh-message-rail)](https://www.npmjs.com/package/dsh-message-rail)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-message-rail)](https://www.npmjs.com/package/dsh-message-rail)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Codex 风格左侧消息导航轨道 —— 在 DeepSeek Harness Web UI 的长会话里快速定位历史提问。
+Codex 风格的左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的长会话中快速定位历史提问。
 
-> Left-side message navigation rail for the DeepSeek Harness Web UI: jump to any past user message in long sessions, Codex-style.
+> Left-side message navigation rail for the DeepSeek Harness Web UI: jump to past user messages in long sessions, Codex-style.
 
-> 交互灵感来自 Codex 的消息导航栏（inspired by Codex's message rail）。本插件与 OpenAI 无关联。
+> 交互灵感来自 Codex 的消息导航栏。本项目与 OpenAI 无关联。
+
+> [!IMPORTANT]
+> 项目尚未发布，当前仓库仅供源码预览，暂不提供可用的安装方式，也不能通过 DSH 直接安装。
 
 ## 效果预览
 
-会话左侧的消息导航轨道（悬停刻度显示预览卡，点击跳转到对应消息）：
+将鼠标悬停在刻度上，可以查看对应的用户消息及回答摘要；点击刻度可跳转到该消息。
 
 ![轨道悬停预览](assets/rail-hover-preview.png)
 
-轨道贴会话区左缘，与界面主题自适应：
+轨道位于会话区左侧，并自动跟随 DeepSeek Harness 的明暗主题。
 
 ![轨道整体效果](assets/rail-left-edge.png)
 
-## 功能
+## 功能特性
 
-- **等距刻度轨道**：会话左侧一条 42px 轨道，每条用户消息一个刻度（固定 11px 间距）；轨道默认高度 550px（约 50 条），屏幕不足时撑满
-- **悬停预览**：相邻刻度逐级变长（30/22/16/12px 波纹），右侧浮出预览卡（加粗用户文本 + 最多四行回答）
-- **点击跳转**：平滑滚动到对应消息并中性灰描边高亮；历史未加载时自动加载更早页
-- **全量索引**：后台自动加载整个会话历史（无需手动翻页），轨道显示全部用户消息
-- **虚拟滚动**：任意会话规模下只渲染可见窗口 ±12 条缓冲，DOM 恒定、滚动流畅
-- **渲染门控**：攒够可见上限（50 条）或全部历史加载完才首次渲染，不会出现半成品轨道
-- **当前位置**：视口 40% 线最近的消息刻度深色高亮，滚动即知读到哪
-- **智能滚动**：轨道钉在最新刻度，手动滚动后停止跟随；隐藏滚动条、滚轮可用
-- **细节**：少于 2 条用户消息自动隐藏；明暗主题自适应；`prefers-reduced-motion` 降级；键盘可悬停（focus 等价 hover）
+- **消息导航**：为普通提问和运行中插话生成等距刻度，快速浏览长会话。
+- **悬停预览**：当前刻度及相邻刻度形成波纹效果，右侧显示单行用户消息和最多四行回答摘要。
+- **点击跳转**：平滑滚动到对应消息，并以中性灰描边短暂高亮目标位置。
+- **完整索引**：在后台逐页加载会话历史，无需手动翻页。
+- **当前位置提示**：滚动会话时，高亮最接近视口阅读位置的消息刻度。
+- **虚拟滚动**：仅渲染轨道可见区域附近的刻度，在长会话中保持流畅。
+- **自动跟随**：默认定位到最新消息；手动滚动轨道后停止跟随，方便查看较早内容。
+- **无障碍适配**：支持键盘聚焦，并在系统启用“减少动态效果”时关闭过渡动画。
 
-## 兼容性
+> 会话中少于 4 条可索引的用户消息时，导航轨道不会显示。
 
-- DeepSeek Harness `0.1.0-rc.6` 或更高
+## 环境要求
+
+- DeepSeek Harness `0.1.0-rc.6` 或更高版本
 - Node.js 22+
-- 浏览器：Chrome / Edge / Safari / Firefox 最新版
+- 最新版 Chrome、Edge、Safari 或 Firefox
 
-## 安装
+DSH CLI 可通过 `npm install -g @deepseek-ai/dsh` 获取，也可以使用 `npx @deepseek-ai/dsh` 临时调用。该命令仅用于准备 DSH 环境，并不安装本项目。
 
-插件通过 DeepSeek Harness 的 `dsh` 命令安装。下面每个命令都给出两种等价写法：
+## 使用方式
 
-- **dsh 形式**：适用于已全局安装 dsh（`npm install -g @deepseek-ai/dsh`）
-- **npx 形式**：无需安装 dsh，临时调用，效果相同——**推荐**（dsh 尚在快速迭代，全局安装非必需）
+当前版本仅供源码预览，尚无可用安装流程。完成集成后，轨道的主要交互如下：
 
-### 从 npm 安装（推荐，免构建授权）
-
-```bash
-# dsh 形式
-dsh plugin --profile web add dsh-message-rail
-
-# npx 形式（无需安装 dsh）
-npx @deepseek-ai/dsh plugin --profile web add dsh-message-rail
-```
-
-### 从 GitHub 安装
-
-```bash
-# dsh 形式
-dsh plugin --profile web add github:wx-yss/dsh-message-rail
-
-# npx 形式
-npx @deepseek-ai/dsh plugin --profile web add github:wx-yss/dsh-message-rail
-```
-
-### 本地开发安装
-
-```bash
-git clone git@github.com:wx-yss/dsh-message-rail.git
-cd dsh-message-rail
-pnpm install
-npx @deepseek-ai/dsh plugin --profile web add .
-```
-
-### 重启
-
-安装后**完整重启** dsh web：
-
-```bash
-# dsh 形式
-dsh web
-
-# npx 形式
-npx @deepseek-ai/dsh web
-```
-
-## 使用
-
-打开包含至少两条用户消息的会话，左侧即出现导航轨道：
-
-- **悬停**刻度 → 波纹展开 + 预览卡（加粗用户文本 / 最多四行回答）
-- **点击**刻度 → 跳转到对应消息
-- **滚轮**在轨道上滚动 → 浏览更早/更晚的刻度
-- 滚动会话 → 当前位置刻度高亮
+- 悬停或键盘聚焦刻度：展开波纹并显示消息预览。
+- 点击刻度：跳转到对应的用户消息。
+- 在轨道上滚动滚轮：浏览更早或更晚的刻度。
+- 滚动会话：当前位置对应的刻度自动高亮。
 
 ## 已知限制
 
-- 全量加载采用 DSH 的 `loadOlder` 分页（每页 50 条消息，接口无参数可调）；页数上限 400（约 2 万条消息），超长会话超出部分不索引
-- 千条级超长会话完整索引约需数秒，期间轨道刻度持续增长
-- 轨道索引用户消息（`kind === 'user'` 普通提问 与 `kind === 'steering'` 运行中插话），不包含助手回复、工具调用、命令与注入上下文（`kind === 'context'`）
-- 轨道配色跟随 DSH 运行时主题（`--dsw-*` 设计令牌），不支持独立于 DSH 的配色偏好
-- 轨道刻度为虚拟窗口渲染，键盘 Tab 可达（focus 等价悬停）；DOM 锚点（`data-chat-anchor-key` / `data-conversation-scroll`）为 DSH 内部契约，随 DSH 版本可能变化
+- 历史索引依赖 DSH 的 `loadOlder` 分页，每页加载 50 条消息，最多加载 400 页；超出范围的消息不会进入索引。
+- 千条级长会话完成全部索引可能需要数秒。
+- 仅索引普通提问（`kind === 'user'`）和运行中插话（`kind === 'steering'`），不索引助手回复、工具调用、命令或注入上下文（`kind === 'context'`）。
+- 配色跟随 DSH 运行时主题，不提供独立的主题配置。
+- 功能依赖 DSH 内部的会话数据和 DOM 锚点契约，后续 DSH 版本变化可能影响兼容性。
 
-## 文件结构
+## 开发说明
+
+当前仓库保留客户端实现和 DSH bundle patch，供阅读与后续开发：
 
 ```
-├── package.json         # dsh.client（Web 插件）+ dsh.bundle（profile patch）声明
-├── cordis.patch.yml     # bundle patch：插入插件行
+├── cordis.patch.yml     # DSH bundle patch
 ├── lib/
-│   ├── index.js         # Host 半部：空 apply 占位
-│   └── client.js        # Client 半部：轨道 UI + 全量加载 + 虚拟滚动 + 跳转
-├── assets/              # README 效果截图
-├── LICENSE              # MIT
+│   ├── index.js         # Host 端入口占位
+│   └── client.js        # 轨道 UI、历史加载、虚拟滚动与消息跳转
+├── assets/              # README 功能截图
+├── LICENSE              # MIT License
 └── README.md
 ```
 
-## 实现要点
+实现概要：
 
-- 挂载：`shell.overlay` 声明会话级子 seat `message-rail.rail`（`SessionProvider` 桥接，每会话一个实例）
-- 数据：`useSession` 快照 `chat.order` + `chat.nodes`，过滤 `node.kind === 'user' / 'steering'`；分页经 `hasMore` / `loadingOlder` / `session.loadOlder()`
-- 跳转：`[data-conversation-scroll]` + `[data-chat-anchor-key]` DOM 锚点，直接驱动滚动容器（贴底时先瞬时 kick 翻掉 ChatView 的贴底跟随位，再平滑 `scrollTo` + 有界重试），到位后描边闪烁
-- 虚拟窗口：`floor(scrollTop / 11) - 12` 到 `ceil((scrollTop + 高度) / 11) + 12`，绝对定位刻度
+- 通过 `shell.overlay` 为每个会话挂载独立轨道实例。
+- 从会话快照读取消息顺序与节点，筛选普通提问和运行中插话。
+- 通过 DSH 会话接口加载更早历史，并使用 DOM 锚点定位消息。
+- 使用固定间距和缓冲窗口虚拟化轨道刻度，避免消息数量直接增加 DOM 规模。
 
 ## License
 
