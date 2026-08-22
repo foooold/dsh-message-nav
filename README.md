@@ -4,7 +4,7 @@
 
 Codex 风格的左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的长会话中快速定位历史提问。
 
-> Left-side message navigation rail for the DeepSeek Harness Web UI: jump to past user messages in long sessions, Codex-style.
+> 本项目 fork 自 [wx-yss/dsh-message-rail](https://github.com/wx-yss/dsh-message-rail)。感谢原作者及所有贡献者为项目奠定的基础。
 
 > 交互灵感来自 Codex 的消息导航栏。本项目与 OpenAI 无关联。
 
