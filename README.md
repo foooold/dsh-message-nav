@@ -1,6 +1,6 @@
 # dsh-message-nav
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Codex 风格的左侧消息导航轨道，用于在 DeepSeek Harness Web UI 的长会话中快速定位历史提问。
 
